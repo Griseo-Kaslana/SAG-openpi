@@ -1,0 +1,40 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release and sampler checks
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: src:packages/openpi-client/src
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install "numpy==1.26.4" "pytest>=8.3,<9" PyYAML
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Test evaluation tools
+        run: python -m pytest tests -q
+      - name: Test samplers
+        run: python -m pytest src/openpi/models_pytorch/flow_speculative_test.py --confcutdir=src/openpi/models_pytorch -q
+
+  client:
+    name: Python 3.8 client summaries
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.8"
+      - run: python -m pip install "numpy==1.24.4" "pytest==7.4.4"
+      - run: python -m pytest tests/test_summary_compatibility.py -q

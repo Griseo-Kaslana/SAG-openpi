@@ -1,0 +1,11 @@
+# Minimal eval_policy.py config for the openpi frozen-seed RoboTwin evaluation.
+# The policy is loaded by the worker or served remotely; these keys only feed
+# script/eval_policy.py's main() bookkeeping.
+policy_name: pi05_openpi
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: 42
+instruction_type: unseen
+eval_num_episodes: 100
+skip_get_obs_within_replan: true

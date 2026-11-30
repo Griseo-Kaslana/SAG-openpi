@@ -1,0 +1,29 @@
+# Local environments
+.venv/
+/.venvs/
+/.runtime/
+
+# Downloaded assets, weights, and simulator sources
+/assets/
+/checkpoints/
+/data/
+/third_party/LIBERO-plus/
+/third_party/RoboTwin/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Generated training and evaluation outputs
+/outputs/
+/wandb/
+/policy_records/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/

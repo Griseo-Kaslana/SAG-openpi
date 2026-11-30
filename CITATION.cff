@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use the SAG integration for pi0.5, please cite the SAG paper."
+title: "SAG-openpi"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/Griseo-Kaslana/SAG-openpi"
+authors:
+  - name: "Lingkun Xiu"
+license: Apache-2.0
+keywords:
+  - speculative sampling
+  - vision-language-action models
+  - robot learning
+  - pi0.5
+
+preferred-citation:
+  type: article
+  title: Speculative Action Generation for World Action Models
+  authors:
+  - family-names: Xiu
+    given-names: Lingkun
+  - family-names: Wang
+    given-names: Xiaobo
+  - family-names: Wei
+    given-names: Bingwen
+  - family-names: Zhao
+    given-names: Ruoyu
+  - family-names: Ning
+    given-names: Jiahong
+  - family-names: Li
+    given-names: Maoqing
+  - family-names: Wan
+    given-names: Renquan
+  - family-names: Zhang
+    given-names: Xiao-Ping
+  - family-names: Yu
+    given-names: Jincheng
+  - family-names: Chen
+    given-names: Xinlei
+  year: 2026
+  journal: arXiv
+  status: preprint
+  url: https://arxiv.org/abs/2611.36009
